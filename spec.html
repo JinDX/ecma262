@@ -26083,7 +26083,6 @@
         ForStatement :
           `for` `(` Expression? `;` Expression? `;` Expression? `)` Statement
           `for` `(` `var` VariableDeclarationList `;` Expression? `;` Expression? `)` Statement
-          `for` `(` LexicalDeclaration Expression? `;` Expression? `)` Statement
 
         ForInOfStatement :
           `for` `(` LeftHandSideExpression `in` Expression `)` Statement
@@ -26094,6 +26093,12 @@
           `with` `(` Expression `)` Statement
       </emu-grammar>
       <emu-alg>
+        1. Return HasCallInTailPosition of |Statement| with argument _call_.
+      </emu-alg>
+      <emu-grammar>ForStatement : `for` `(` LexicalDeclaration Expression? `;` Expression? `)` Statement</emu-grammar>
+      <emu-alg>
+        1. If IsUsingDeclaration of |LexicalDeclaration| is *true*, return *false*.
+        1. If IsAwaitUsingDeclaration of |LexicalDeclaration| is *true*, return *false*.
         1. Return HasCallInTailPosition of |Statement| with argument _call_.
       </emu-alg>
       <emu-grammar>
