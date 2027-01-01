@@ -27352,7 +27352,7 @@
                 a PromiseCapability Record
               </td>
               <td>
-                The promise to resolve when the loading process finishes.
+                The PromiseCapability Record used to resolve or reject the Promise returned by LoadRequestedModules.
               </td>
             </tr>
             <tr>
@@ -27374,7 +27374,7 @@
                 a non-negative integer
               </td>
               <td>
-                It tracks the number of pending HostLoadImportedModule calls.
+                While loading is in progress, this counts the initial module and the module requests added by InnerModuleLoading for which the corresponding decrement has not yet occurred.
               </td>
             </tr>
             <tr>
@@ -27385,7 +27385,7 @@
                 a List of Cyclic Module Records
               </td>
               <td>
-                It is a list of the Cyclic Module Records that have been already loaded by the current loading process, to avoid infinite loops with circular dependencies.
+                The Cyclic Module Records that InnerModuleLoading has started visiting during this loading process. This prevents repeated traversal of cycles.
               </td>
             </tr>
             <tr>
@@ -28150,7 +28150,7 @@
             </table>
           </emu-table>
 
-          <p>Alternatively, consider a failure case where _C_ fails execution and returns an error before _B_ has finished executing. When that happens, AsyncModuleExecutionRejected is called, which sets _C_.[[Status]] to ~evaluated~ and _C_.[[EvaluationError]] to the error. It then propagates this error to all of the AsyncParentModules by performing AsyncModuleExecutionRejected on each of them. The fields of the updated modules are as given in <emu-xref href="#table-module-graph-cycle-async-fields-7"></emu-xref>.</p>
+          <p>Alternatively, consider a failure case where _C_ fails execution and returns an error before _B_ has finished executing. When that happens, AsyncModuleExecutionRejected is called, which sets _C_.[[Status]] to ~evaluated~ and _C_.[[EvaluationError]] to the error. Just before AsyncModuleExecutionRejected propagates this error to _A_, the two modules have the field values shown in <emu-xref href="#table-module-graph-cycle-async-fields-7"></emu-xref>.</p>
 
           <emu-table id="table-module-graph-cycle-async-fields-7" caption="Module fields after module _C_ finishes with an error">
             <table>
@@ -28173,12 +28173,12 @@
               </tr>
               <tr>
                 <th>[[Status]]</th>
-                <td>~evaluated~</td>
+                <td>~evaluating-async~</td>
                 <td>~evaluated~</td>
               </tr>
               <tr>
                 <th>[[AsyncEvaluationOrder]]</th>
-                <td>~done~</td>
+                <td>4</td>
                 <td>~done~</td>
               </tr>
               <tr>
@@ -28188,7 +28188,7 @@
               </tr>
               <tr>
                 <th>[[PendingAsyncDependencies]]</th>
-                <td>1 (_B_)</td>
+                <td>2</td>
                 <td>0</td>
               </tr>
               <tr>
@@ -28199,7 +28199,7 @@
             </table>
           </emu-table>
 
-          <p>_A_ will be rejected with the same error as _C_ since _C_ will call AsyncModuleExecutionRejected on _A_ with _C_'s error. _A_.[[Status]] is set to ~evaluated~. At this point the Promise in _A_.[[TopLevelCapability]] (which was returned from _A_.Evaluate()) is rejected. The fields of the updated module are as given in <emu-xref href="#table-module-graph-cycle-async-fields-8"></emu-xref>.</p>
+          <p>AsyncModuleExecutionRejected is then called on _A_ with _C_'s error. This leaves _A_.[[PendingAsyncDependencies]] unchanged. _A_.[[Status]] is set to ~evaluated~. At this point the Promise in _A_.[[TopLevelCapability]] (which was returned from _A_.Evaluate()) is rejected. The fields of the updated module are as given in <emu-xref href="#table-module-graph-cycle-async-fields-8"></emu-xref>.</p>
 
           <emu-table id="table-module-graph-cycle-async-fields-8" caption="Module fields after module _A_ is rejected">
             <table>
@@ -28232,7 +28232,7 @@
               </tr>
               <tr>
                 <th>[[PendingAsyncDependencies]]</th>
-                <td>0</td>
+                <td>2</td>
               </tr>
               <tr>
                 <th>[[EvaluationError]]</th>
@@ -28242,7 +28242,7 @@
             </table>
           </emu-table>
 
-          <p>Then, _B_ finishes executing without an error. When that happens, AsyncModuleExecutionFulfilled is called again and _B_.[[Status]] is set to ~evaluated~. GatherAvailableAncestors is called on _B_. However, _A_.[[CycleRoot]] is _A_ which has an evaluation error, so it will not be added to the returned _sortedExecList_ and AsyncModuleExecutionFulfilled will return without further processing. Any future importer of _B_ will resolve the rejection of _B_.[[CycleRoot]].[[EvaluationError]] from the evaluation error from _C_ that was set on the cycle root _A_. The fields of the updated modules are as given in <emu-xref href="#table-module-graph-cycle-async-fields-9"></emu-xref>.</p>
+          <p>Then, _B_ finishes executing without an error. When that happens, AsyncModuleExecutionFulfilled is called again and _B_.[[Status]] is set to ~evaluated~. GatherAvailableAncestors is called on _B_. Since _A_.[[CycleRoot]] is _A_ and has an evaluation error, GatherAvailableAncestors skips _A_ without decrementing _A_.[[PendingAsyncDependencies]] or appending _A_ to _execList_. The list remains empty and AsyncModuleExecutionFulfilled returns without further processing. Any future importer of _B_ will resolve the rejection of _B_.[[CycleRoot]].[[EvaluationError]] from the evaluation error from _C_ that was set on the cycle root _A_. The fields of the updated modules are as given in <emu-xref href="#table-module-graph-cycle-async-fields-9"></emu-xref>.</p>
 
           <emu-table id="table-module-graph-cycle-async-fields-9" caption="Module fields after module _B_ finishes executing in an erroring graph">
             <table>
@@ -28270,8 +28270,8 @@
               </tr>
               <tr>
                 <th>[[AsyncEvaluationOrder]]</th>
-                <td>4</td>
-                <td>1</td>
+                <td>~done~</td>
+                <td>~done~</td>
               </tr>
               <tr>
                 <th>[[AsyncParentModules]]</th>
@@ -28280,7 +28280,7 @@
               </tr>
               <tr>
                 <th>[[PendingAsyncDependencies]]</th>
-                <td>0</td>
+                <td>2</td>
                 <td>0</td>
               </tr>
               <tr>
