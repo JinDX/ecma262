@@ -46167,7 +46167,7 @@ THH:mm:ss.sss
             1. Set _currentByteLengthRawBytes_ to _readByteLengthRawBytes_.
         </emu-alg>
         <emu-note>
-          <p>Spurious failures of the compare-exchange to update the length are prohibited. If the bounds checking for the new length passes and the implementation is not out of memory, a ReadModifyWriteSharedMemory event (i.e. a successful compare-exchange) is always added into the candidate execution.</p>
+          <p>Spurious failures of the compare-exchange to update the length are prohibited. In the default algorithm, a successful compare-exchange adds a ReadModifyWriteSharedMemory event to the candidate execution. If the requested length already equals the observed length, no compare-exchange is needed.</p>
           <p>Parallel calls to SharedArrayBuffer.prototype.grow are totally ordered. For example, consider two racing calls: `sab.grow(10)` and `sab.grow(20)`. One of the two calls is guaranteed to win the race. The call to `sab.grow(10)` will never shrink `sab` even if `sab.grow(20)` happened first; in that case it will instead throw a RangeError.</p>
         </emu-note>
       </emu-clause>
@@ -46848,7 +46848,7 @@ THH:mm:ss.sss
               a PromiseCapability Record or ~blocking~
             </td>
             <td>
-              If denoting a call to `Atomics.waitAsync`, the resulting promise, otherwise ~blocking~.
+              The PromiseCapability Record for an asynchronous wait, or ~blocking~ for a synchronous wait.
             </td>
           </tr>
           <tr>
@@ -46870,7 +46870,7 @@ THH:mm:ss.sss
               *"ok"* or *"timed-out"*
             </td>
             <td>
-              The return value of the call.
+              The String returned by `Atomics.wait` or used to fulfill the promise in the `value` property of the object returned by `Atomics.waitAsync`.
             </td>
           </tr>
         </table>
@@ -52913,7 +52913,7 @@ THH:mm:ss.sss
     <p>Shared Data Block events are introduced to candidate execution Agent Events Records by abstract operations or by methods on the Atomics object. Some operations also introduce <dfn variants="Synchronize,Synchronize event">Synchronize events</dfn>, which have no fields and exist purely to directly constrain the permitted orderings of other events. And finally, there are host-specific events. A <dfn variants="Memory events">Memory event</dfn> is either a Shared Data Block event, Synchronize event, or such a host-specific event.</p>
     <p>Let the <dfn variants="memory ranges">memory range</dfn> of a Shared Data Block event _e_ be the Set of all integers in the interval from _e_.[[ByteIndex]] (inclusive) to _e_.[[ByteIndex]] + _e_.[[ElementSize]] (exclusive). Two events' memory ranges are equal when the events have the same [[Block]], [[ByteIndex]], and [[ElementSize]]. Two events' memory ranges are overlapping when the events have the same [[Block]], the ranges are not equal, and their intersection is non-empty. Two events' memory ranges are disjoint when the events do not have the same [[Block]] or their ranges are neither equal nor overlapping.</p>
     <emu-note>
-      <p>Examples of host-specific synchronizing events that should be accounted for are: sending a SharedArrayBuffer from one agent to another (e.g., by `postMessage` in a browser), starting and stopping agents, and communicating within the agent cluster via channels other than shared memory. For a particular execution _execution_, those events are provided by the host via the host-synchronizes-with strict partial order. Additionally, hosts can add host-specific synchronizing events to _execution_.[[EventList]] so as to participate in the is-agent-order-before Relation.</p>
+      <p>Examples of host-specific synchronizing events that should be accounted for are: sending a SharedArrayBuffer from one agent to another (e.g., by `postMessage` in a browser), starting and stopping agents, and communicating within the agent cluster via channels other than shared memory. For a particular execution _execution_, those events are provided by the host via the host-synchronizes-with strict partial order. Additionally, hosts can add host-specific synchronizing events to the [[EventList]] of an Agent Events Record in _execution_.[[EventsRecords]] so as to participate in the is-agent-order-before Relation.</p>
     </emu-note>
     <p>Events are ordered within candidate executions by the relations defined below.</p>
   </emu-clause>
@@ -53080,7 +53080,7 @@ THH:mm:ss.sss
         1. Return _bytesRead_.
       </emu-alg>
       <emu-note>
-        <p>The read-modify-write modification [[ModifyOp]] is given by the function properties on the Atomics object that introduce ReadModifyWriteSharedMemory events.</p>
+        <p>The [[ModifyOp]] field is supplied when the ReadModifyWriteSharedMemory event is created, for example by AtomicCompareExchangeInSharedBlock.</p>
       </emu-note>
       <emu-note>
         <p>This abstract operation composes a List of write events into a List of byte values. It is used in the event semantics of ReadSharedMemory and ReadModifyWriteSharedMemory events.</p>
