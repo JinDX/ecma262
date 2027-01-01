@@ -9679,6 +9679,11 @@
         1. If |OptionalChain| Contains _symbol_ is *true*, return *true*.
         1. Return *false*.
       </emu-alg>
+      <emu-grammar>UnaryExpression : CoverAwaitExpressionAndAwaitUsingDeclarationHead</emu-grammar>
+      <emu-alg>
+        1. If _symbol_ is either |AwaitExpression| or |CoverAwaitExpressionAndAwaitUsingDeclarationHead|, return *true*.
+        1. Return |CoverAwaitExpressionAndAwaitUsingDeclarationHead| Contains _symbol_.
+      </emu-alg>
     </emu-clause>
 
     <emu-clause id="sec-static-semantics-computedpropertycontains" oldids="sec-object-initializer-static-semantics-computedpropertycontains,sec-method-definitions-static-semantics-computedpropertycontains,sec-generator-function-definitions-static-semantics-computedpropertycontains,sec-async-generator-function-definitions-static-semantics-computedpropertycontains,sec-class-definitions-static-semantics-computedpropertycontains,sec-async-function-definitions-static-semantics-ComputedPropertyContains" type="sdo">
@@ -25884,7 +25889,7 @@
       <ul>
         <li>|CoverCallExpressionAndAsyncArrowHead| must cover an |AsyncArrowHead|.</li>
         <li>It is a Syntax Error if |CoverCallExpressionAndAsyncArrowHead| Contains |YieldExpression| is *true*.</li>
-        <li>It is a Syntax Error if |CoverCallExpressionAndAsyncArrowHead| Contains |AwaitExpression| is *true*.</li>
+        <li>It is a Syntax Error if the |AsyncArrowHead| that is covered by |CoverCallExpressionAndAsyncArrowHead| Contains |AwaitExpression| is *true*.</li>
         <li>It is a Syntax Error if any element of the BoundNames of |CoverCallExpressionAndAsyncArrowHead| also occurs in the LexicallyDeclaredNames of |AsyncConciseBody|.</li>
         <li>It is a Syntax Error if AsyncConciseBodyContainsUseStrict of |AsyncConciseBody| is *true* and IsSimpleParameterList of |CoverCallExpressionAndAsyncArrowHead| is *false*.</li>
       </ul>
