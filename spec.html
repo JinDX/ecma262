@@ -33268,7 +33268,7 @@
 
       <emu-clause id="sec-math.acos" type="built-in function">
         <h1>Math.acos ( _x_ )</h1>
-        <p>This function returns the inverse cosine of _x_. The result is expressed in radians and is in the inclusive interval from *+0*<sub>𝔽</sub> to 𝔽(π).</p>
+        <p>This function returns the inverse cosine of _x_. If the result is not *NaN*, it is expressed in radians and is in the inclusive interval from *+0*<sub>𝔽</sub> to 𝔽(π).</p>
         <p>It performs the following steps when called:</p>
         <emu-alg>
           1. Let _n_ be ? ToNumber(_x_).
@@ -33293,7 +33293,7 @@
 
       <emu-clause id="sec-math.asin" type="built-in function">
         <h1>Math.asin ( _x_ )</h1>
-        <p>This function returns the inverse sine of _x_. The result is expressed in radians and is in the inclusive interval from 𝔽(-π / 2) to 𝔽(π / 2).</p>
+        <p>This function returns the inverse sine of _x_. If the result is not *NaN*, it is expressed in radians and is in the inclusive interval from 𝔽(-π / 2) to 𝔽(π / 2).</p>
         <p>It performs the following steps when called:</p>
         <emu-alg>
           1. Let _n_ be ? ToNumber(_x_).
@@ -33316,7 +33316,7 @@
 
       <emu-clause id="sec-math.atan" type="built-in function">
         <h1>Math.atan ( _x_ )</h1>
-        <p>This function returns the inverse tangent of _x_. The result is expressed in radians and is in the inclusive interval from 𝔽(-π / 2) to 𝔽(π / 2).</p>
+        <p>This function returns the inverse tangent of _x_. If the result is not *NaN*, it is expressed in radians and is in the inclusive interval from 𝔽(-π / 2) to 𝔽(π / 2).</p>
         <p>It performs the following steps when called:</p>
         <emu-alg>
           1. Let _n_ be ? ToNumber(_x_).
@@ -33343,7 +33343,7 @@
 
       <emu-clause id="sec-math.atan2" type="built-in function">
         <h1>Math.atan2 ( _y_, _x_ )</h1>
-        <p>This function returns the inverse tangent of the quotient <emu-eqn>_y_ / _x_</emu-eqn> of the arguments _y_ and _x_, where the signs of _y_ and _x_ are used to determine the quadrant of the result. Note that it is intentional and traditional for the two-argument inverse tangent function that the argument named _y_ be first and the argument named _x_ be second. The result is expressed in radians and is in the inclusive interval from -π to +π.</p>
+        <p>This function returns the inverse tangent of the quotient <emu-eqn>_y_ / _x_</emu-eqn> of the arguments _y_ and _x_, where the signs of _y_ and _x_ are used to determine the quadrant of the result. Note that it is intentional and traditional for the two-argument inverse tangent function that the argument named _y_ be first and the argument named _x_ be second. If the result is not *NaN*, it is expressed in radians and is in the inclusive interval from -π to +π.</p>
         <p>It performs the following steps when called:</p>
         <emu-alg>
           1. Let _ny_ be ? ToNumber(_y_).
@@ -33396,7 +33396,7 @@
 
       <emu-clause id="sec-math.ceil" type="built-in function">
         <h1>Math.ceil ( _x_ )</h1>
-        <p>This function returns the smallest (closest to -∞) integral Number value that is not less than _x_. If _x_ is already an integral Number, the result is _x_.</p>
+        <p>After conversion to a Number, a non-finite input is returned unchanged. For a finite input, this function returns the smallest (closest to -∞) integral Number value that is not less than _x_. If _x_ is already an integral Number, the result is _x_.</p>
         <p>It performs the following steps when called:</p>
         <emu-alg>
           1. Let _n_ be ? ToNumber(_x_).
@@ -33479,7 +33479,7 @@
 
       <emu-clause id="sec-math.floor" type="built-in function">
         <h1>Math.floor ( _x_ )</h1>
-        <p>This function returns the greatest (closest to +∞) integral Number value that is not greater than _x_. If _x_ is already an integral Number, the result is _x_.</p>
+        <p>After conversion to a Number, a non-finite input is returned unchanged. For a finite input, this function returns the greatest (closest to +∞) integral Number value that is not greater than _x_. If _x_ is already an integral Number, the result is _x_.</p>
         <p>It performs the following steps when called:</p>
         <emu-alg>
           1. Let _n_ be ? ToNumber(_x_).
@@ -33676,7 +33676,7 @@
 
       <emu-clause id="sec-math.round" type="built-in function">
         <h1>Math.round ( _x_ )</h1>
-        <p>This function returns the Number value that is closest to _x_ and is integral. If two integral Numbers are equally close to _x_, then the result is the Number value that is closer to +∞. If _x_ is already integral, the result is _x_.</p>
+        <p>After conversion to a Number, a non-finite input is returned unchanged. For a finite input, this function returns the Number value that is closest to _x_ and is integral. If two integral Numbers are equally close to _x_, then the result is the Number value that is closer to +∞. If _x_ is already integral, the result is _x_.</p>
         <p>It performs the following steps when called:</p>
         <emu-alg>
           1. Let _n_ be ? ToNumber(_x_).
@@ -33911,7 +33911,7 @@
           <dd>It returns the day number of the first day of year _y_.</dd>
         </dl>
         <emu-alg>
-          1. [declared="numberYears1,numberYears4,numberYears100,numberYears400"] NOTE: In the following steps, _numberYears1_, _numberYears4_, _numberYears100_, and _numberYears400_ represent the number of years divisible by 1, 4, 100, and 400, respectively, that occur between the epoch and the start of year _y_. The number is negative if _y_ is before the epoch.
+          1. [declared="numberYears1,numberYears4,numberYears100,numberYears400"] NOTE: In the following steps, _numberYears1_, _numberYears4_, _numberYears100_, and _numberYears400_ represent the number of years divisible by 1, 4, 100, and 400, respectively, that occur between the epoch and the start of year _y_. These counts are non-positive if _y_ is before the epoch.
           1. Let _numberYears1_ be (_y_ - 1970).
           1. Let _numberYears4_ be floor((_y_ - 1969) / 4).
           1. Let _numberYears100_ be floor((_y_ - 1901) / 100).
@@ -34764,8 +34764,8 @@ THH:mm:ss.sss
           <emu-alg>
             1. Let _hoursString_ be CodePointsToString(the source text matched by |Hour|).
             1. Let _hours_ be ! SnapToInteger(_hoursString_, ~reject~).
-            1. Let _hoursOffsetNanoseconds_ be ParseTimeZoneOffsetString of |HourSubcomponents|.
-            1. Let _subHourOffsetNanoseconds_ be _hours_ × MillisecondsPerHour × NanosecondsPerMillisecond.
+            1. Let _subHourOffsetNanoseconds_ be ParseTimeZoneOffsetString of |HourSubcomponents|.
+            1. Let _hoursOffsetNanoseconds_ be _hours_ × MillisecondsPerHour × NanosecondsPerMillisecond.
             1. Let _offsetNanoseconds_ be _hoursOffsetNanoseconds_ + _subHourOffsetNanoseconds_.
             1. If CodePointsToString(the source text matched by |ASCIISign|) is *"-"*, then
               1. Set _offsetNanoseconds_ to -_offsetNanoseconds_.
