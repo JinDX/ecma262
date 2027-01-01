@@ -48866,7 +48866,7 @@ THH:mm:ss.sss
 
     <emu-clause id="sec-iterator-helper-objects">
       <h1>Iterator Helper Objects</h1>
-      <p>An <dfn variants="Iterator Helper objects">Iterator Helper object</dfn> is an ordinary object that represents a lazy transformation of some specific source iterator object. There is not a named constructor for Iterator Helper objects. Instead, Iterator Helper objects are created by calling certain methods of Iterator instance objects.</p>
+      <p>An <dfn variants="Iterator Helper objects">Iterator Helper object</dfn> is an ordinary object that represents a lazy operation on zero or more iterators. There is not a named constructor for Iterator Helper objects. Instead, Iterator Helper objects are created by calling certain methods of the Iterator constructor or the Iterator prototype object.</p>
 
       <emu-clause id="sec-%iteratorhelperprototype%-object">
         <h1>The %IteratorHelperPrototype% Object</h1>
@@ -49915,7 +49915,7 @@ THH:mm:ss.sss
         </dl>
 
         <emu-alg>
-          1. NOTE: Because _promiseCapability_ is derived from the intrinsic %Promise%, the calls to _promiseCapability_.[[Reject]] entailed by the use IfAbruptRejectPromise below are guaranteed not to throw.
+          1. NOTE: Because _promiseCapability_ is derived from the intrinsic %Promise%, the calls to _promiseCapability_.[[Reject]] entailed by the use of IfAbruptRejectPromise below are guaranteed not to throw.
           1. Let _done_ be Completion(IteratorComplete(_result_)).
           1. IfAbruptRejectPromise(_done_, _promiseCapability_).
           1. Let _value_ be Completion(IteratorValue(_result_)).
