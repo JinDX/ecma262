@@ -15314,7 +15314,7 @@
           1. Return ~unused~.
         </emu-alg>
         <emu-note>
-          <p>This operation always appears to succeed, but it has no effect when attempting to write past the end of a TypedArray or to a TypedArray which is backed by a detached ArrayBuffer.</p>
+          <p>If conversion of _value_ succeeds but the index is invalid, this operation completes normally without writing an element.</p>
         </emu-note>
       </emu-clause>
 
@@ -42870,12 +42870,12 @@ THH:mm:ss.sss
           1. Let _sourceArrayLength_ be TypedArrayLength(_taRecord_).
           1. Let _startIndex_ be ? ToClampedIndex(_start_, _sourceArrayLength_).
           1. If _end_ is *undefined*, let _endIndex_ be _sourceArrayLength_; else let _endIndex_ be ? ToClampedIndex(_end_, _sourceArrayLength_).
-          1. Let _countBytes_ be max(_endIndex_ - _startIndex_, 0).
-          1. Let _resultArray_ be ? TypedArraySpeciesCreate(_obj_, « 𝔽(_countBytes_) »).
-          1. If _countBytes_ > 0, then
+          1. Let _elementCount_ be max(_endIndex_ - _startIndex_, 0).
+          1. Let _resultArray_ be ? TypedArraySpeciesCreate(_obj_, « 𝔽(_elementCount_) »).
+          1. If _elementCount_ > 0, then
             1. Set _taRecord_ to ? ValidateTypedArrayBounds(_obj_, ~seq-cst~).
             1. Set _endIndex_ to min(_endIndex_, TypedArrayLength(_taRecord_)).
-            1. Set _countBytes_ to max(_endIndex_ - _startIndex_, 0).
+            1. Set _elementCount_ to max(_endIndex_ - _startIndex_, 0).
             1. Let _sourceType_ be TypedArrayElementType(_obj_).
             1. Let _targetType_ be TypedArrayElementType(_resultArray_).
             1. If _sourceType_ is _targetType_, then
@@ -42886,7 +42886,7 @@ THH:mm:ss.sss
               1. Let _sourceByteOffset_ be _obj_.[[ByteOffset]].
               1. Let _sourceByteIndex_ be (_startIndex_ × _elementSize_) + _sourceByteOffset_.
               1. Let _targetByteIndex_ be _resultArray_.[[ByteOffset]].
-              1. Let _endByteIndex_ be _targetByteIndex_ + (_countBytes_ × _elementSize_).
+              1. Let _endByteIndex_ be _targetByteIndex_ + (_elementCount_ × _elementSize_).
               1. Repeat, while _targetByteIndex_ &lt; _endByteIndex_,
                 1. Let _value_ be GetValueFromBuffer(_sourceBuffer_, _sourceByteIndex_, ~uint8~, *true*, ~unordered~).
                 1. Perform SetValueInBuffer(_targetBuffer_, _targetByteIndex_, ~uint8~, _value_, *true*, ~unordered~).
@@ -43100,7 +43100,7 @@ THH:mm:ss.sss
         </h1>
         <dl class="header">
           <dt>description</dt>
-          <dd>It is used to specify the creation of a new TypedArray using a constructor function.</dd>
+          <dd>It invokes _ctor_ as a constructor with _argList_ and validates the resulting TypedArray.</dd>
         </dl>
         <emu-alg>
           1. Let _ta_ be ? Construct(_ctor_, _argList_).
