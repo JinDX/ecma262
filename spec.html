@@ -13475,7 +13475,7 @@
             ~lexical~, ~strict~, or ~global~
           </td>
           <td>
-            Defines how `this` references are interpreted within the formal parameters and code body of the function. ~lexical~ means that `this` refers to the *this* value of a lexically enclosing function. ~strict~ means that the *this* value is used exactly as provided by an invocation of the function. ~global~ means that a *this* value of *undefined* or *null* is interpreted as a reference to the global object, and any other *this* value is first passed to ToObject.
+            Defines how `this` references are interpreted within the formal parameters and code body of the function. ~lexical~ means that `this` is resolved in the enclosing lexical environment. ~strict~ means that the *this* value is used exactly as provided by an invocation of the function. ~global~ means that a *this* value of *undefined* or *null* is replaced by the [[GlobalThisValue]] of the Global Environment Record of the function’s realm, and any other *this* value is first passed to ToObject.
           </td>
         </tr>
         <tr>
@@ -22981,10 +22981,10 @@
                   [[Object]]
                 </td>
                 <td>
-                  an Object
+                  an Object or *null*
                 </td>
                 <td>
-                  The Object value whose properties are being iterated.
+                  The Object whose properties are being iterated, or *null* once the end of the prototype chain has been reached.
                 </td>
               </tr>
               <tr>
@@ -23006,7 +23006,7 @@
                   a List of Strings
                 </td>
                 <td>
-                  The values that have been emitted by this iterator thus far.
+                  The String-valued keys for which the iterator has found an own property so far, including non-enumerable properties.
                 </td>
               </tr>
               <tr>
@@ -23017,7 +23017,7 @@
                   a List of Strings
                 </td>
                 <td>
-                  The values remaining to be emitted for the current object, before iterating the properties of its prototype (if its prototype is not *null*).
+                  The String-valued own property keys collected for the current object that the iterator has yet to process.
                 </td>
               </tr>
             </table>
@@ -51408,7 +51408,7 @@ THH:mm:ss.sss
               [[PromiseFulfillReactions]]
             </td>
             <td>
-              a List of PromiseReaction Records
+              a List of PromiseReaction Records or *undefined*
             </td>
             <td>
               Records to be processed when/if the promise transitions from the ~pending~ state to the ~fulfilled~ state.
@@ -51419,7 +51419,7 @@ THH:mm:ss.sss
               [[PromiseRejectReactions]]
             </td>
             <td>
-              a List of PromiseReaction Records
+              a List of PromiseReaction Records or *undefined*
             </td>
             <td>
               Records to be processed when/if the promise transitions from the ~pending~ state to the ~rejected~ state.
@@ -51433,7 +51433,7 @@ THH:mm:ss.sss
               a Boolean
             </td>
             <td>
-              Indicates whether the promise has ever had a fulfillment or rejection handler; used in unhandled rejection tracking.
+              Indicates whether the promise has been marked as handled for the purposes of unhandled rejection tracking.
             </td>
           </tr>
         </table>
